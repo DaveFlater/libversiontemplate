@@ -21,7 +21,7 @@ In following sections, "dependent" means the entity who needs to check the
 version number of the library, i.e., an app or another library that has the
 first library as a dependency, or the maintainer of such.
 
-## Version indicators provided
+## <a name="indicators"> Version indicators provided
 
 ### pkg-config metadata
 
