@@ -29,4 +29,4 @@ pkgconfig_DATA = libversiontemplate.pc
 # then set age to 0.
 
 # Update shared library version info on every release
-libversiontemplate_la_LDFLAGS = -version-info 0:0:0 -no-undefined
+libversiontemplate_la_LDFLAGS = -version-info 0:1:0 -no-undefined

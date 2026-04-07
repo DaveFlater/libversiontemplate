@@ -12,8 +12,8 @@ if [ -z "$1" ]; then
   echo 'Identifier may not be a zero-length string'
   exit
 fi
-if [[ "$1" == *[[:upper:]]* ]]; then
-  echo 'Identifier must be all lowercase'
+if [[ "$1" != lib* ]]; then
+  echo 'Identifier must be of the form lib…'
   exit
 fi
 if [[ "$1" == *[[:space:]]* ]]; then
@@ -26,7 +26,10 @@ if [[ "$1" == *[\!\@\#\$\%\^\&\*\(\)\[\]\/\\\?]* ]]; then
 fi
 LC="$1"
 UC="${1^^}"
-sed -i -e "s/libversiontemplate/$LC/g" -e "s/LIBVERSIONTEMPLATE/$UC/g" \
+sed -i \
+    -e "s/libversiontemplate/$LC/g" \
+    -e "s/LIBVERSIONTEMPLATE/$UC/g" \
+    -e "s/-lversiontemplate/-l${LC:3}/g" \
     Makefile.am configure.ac libversiontemplate.c.in libversiontemplate.h.in \
     libversiontemplate.pc.in
 mv libversiontemplate.c.in $1.c.in

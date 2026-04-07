@@ -5,7 +5,7 @@
 # Update these numbers on every release
 m4_define([LVT_VERSION_MAJOR], [1])
 m4_define([LVT_VERSION_MINOR], [0])
-m4_define([LVT_VERSION_PATCH], [0])
+m4_define([LVT_VERSION_PATCH], [1])
 
 # -------
 m4_define([LVT_VERSION], LVT_VERSION_MAJOR.LVT_VERSION_MINOR.LVT_VERSION_PATCH)

@@ -117,15 +117,17 @@ Refer to `./configure --help` or [the Autoconf documentation](https://www.gnu.or
 ### Applying the template
 
 1. Copy the following files into your project:  Makefile.am configure.ac libversiontemplate.c.in libversiontemplate.h.in libversiontemplate.pc.in
-2. Replace every instance of "libversiontemplate" or "LIBVERSIONTEMPLATE" with the identifier of your project
+2. Replace every instance of "libversiontemplate" or "LIBVERSIONTEMPLATE" with the identifier of your project (library).
+3. Replace the -lversiontemplate at the end of libversiontemplate.pc.in with the correspondinging -l… for your library (without the leading "lib").
+4. Replace header comments and copyright notices with the appropriate text.
 
-The script rename.sh can be used to complete the second step quickly, but
-back up your files first:  the transformation is one-way and slightly risky.
-rename.sh takes a single command-line argument, which is the identifier of
-your project.  This identifier should be all lowercase with no spaces or
-special characters.  rename.sh will alter the aforementioned files in the
-current directory, delete any remaining libversiontemplate* files, and run
-autoreconf -i to propagate the changes.
+The script rename.sh can be used to complete the second and third steps
+quickly, but back up your files first:  the transformation is one-way and
+slightly risky.  rename.sh takes a single command-line argument, which is the
+identifier of your project.  This identifier should begin with "lib" and
+contain no spaces or special characters.  rename.sh will alter the
+aforementioned files in the current directory, delete any remaining
+libversiontemplate* files, and run autoreconf -i to propagate the changes.
 
 ### Incrementing the semantic version
 
