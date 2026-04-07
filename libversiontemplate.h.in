@@ -1,0 +1,31 @@
+// libversiontemplate:  Expose a semantic version number at configuration,
+// preprocessing, compile, link, and run times using GNU Autotools
+// © 2026 David Flater; MIT License.
+
+#ifndef LIBVERSIONTEMPLATE_VERSION
+
+// Preprocessing or compile time (header version)
+#define LIBVERSIONTEMPLATE_VERSION_MAJOR @LIBVERSIONTEMPLATE_VERSION_MAJOR@
+#define LIBVERSIONTEMPLATE_VERSION_MINOR @LIBVERSIONTEMPLATE_VERSION_MINOR@
+#define LIBVERSIONTEMPLATE_VERSION_PATCH @LIBVERSIONTEMPLATE_VERSION_PATCH@
+#define LIBVERSIONTEMPLATE_VERSION       @LIBVERSIONTEMPLATE_VERSION@
+#define LIBVERSIONTEMPLATE_VERSION_STR   @LIBVERSIONTEMPLATE_VERSION_STR@
+
+#ifdef __cplusplus
+#include <cstdint>
+extern "C" {
+#else
+#include <stdint.h>  
+#endif
+
+// Run time (bin version)
+extern const uint16_t libversiontemplate_version_major,
+                      libversiontemplate_version_minor,
+                      libversiontemplate_version_patch;
+extern const char     libversiontemplate_version[];
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

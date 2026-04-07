@@ -1,0 +1,28 @@
+// libversiontemplate:  Expose a semantic version number at configuration,
+// preprocessing, compile, link, and run times using GNU Autotools
+// © 2026 David Flater; MIT License.
+
+#include "libversiontemplate.h"
+#include "libversiontemplate_config.h"
+
+// Make sure we got the right header file.
+static_assert(LIBVERSIONTEMPLATE_VERSION_MAJOR == @LIBVERSIONTEMPLATE_VERSION_MAJOR@);
+static_assert(LIBVERSIONTEMPLATE_VERSION_MINOR == @LIBVERSIONTEMPLATE_VERSION_MINOR@);
+static_assert(LIBVERSIONTEMPLATE_VERSION_PATCH == @LIBVERSIONTEMPLATE_VERSION_PATCH@);
+
+// Link time (bin version)
+// Autoconf's test program declares the return type to be char, but it
+// apparently does not matter.
+void @LIBVERSIONTEMPLATE_VERSION_MAJOR_FUNNAME@ () {}
+void @LIBVERSIONTEMPLATE_VERSION_MINOR_FUNNAME@ () {}
+void @LIBVERSIONTEMPLATE_VERSION_PATCH_FUNNAME@ () {}
+
+// Run time (bin version)
+const uint16_t libversiontemplate_version_major = @LIBVERSIONTEMPLATE_VERSION_MAJOR@U,
+               libversiontemplate_version_minor = @LIBVERSIONTEMPLATE_VERSION_MINOR@U,
+               libversiontemplate_version_patch = @LIBVERSIONTEMPLATE_VERSION_PATCH@U;
+const char libversiontemplate_version[] = @LIBVERSIONTEMPLATE_VERSION_STR@;
+
+// For strings | grep -F 'libversiontemplate version' (bin version)
+const char libversiontemplate_version_long[] =
+  "libversiontemplate version " @LIBVERSIONTEMPLATE_VERSION_STR@;

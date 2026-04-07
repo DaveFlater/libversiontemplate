@@ -1,0 +1,14 @@
+# libversiontemplate:  Expose a semantic version number at configuration,
+# preprocessing, compile, link, and run times using GNU Autotools
+# © 2026 David Flater; MIT License.
+
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: libversiontemplate
+Description: Expose a semantic version number at configuration, preprocessing, compile, link, and run times using GNU Autotools
+Version: @PACKAGE_VERSION@
+Cflags: -I${includedir}
+Libs: -L${libdir} -lversiontemplate
